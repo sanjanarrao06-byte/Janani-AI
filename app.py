@@ -80,16 +80,32 @@ st.session_state.language = st.selectbox("🌐 Choose Language / भाषा �
 # 4. TWILIO OTP FUNCTIONS
 # -----------------------------
 def send_otp(phone):
+    if not twilio_client or not VERIFY_SID:
+        st.error("Twilio not configured properly")
+        return "error"
     try:
-        verif = twilio_client.verify.v2.services(VERIFY_SID).verifications.create(to=phone, channel="sms")
-        return verif.status
-    except: return "error"
+        verification = twilio_client.verify.v2.services(VERIFY_SID).verifications.create(
+            to=phone,
+            channel="sms"
+        )
+        return verification.status
+    except Exception as e:
+        st.error(f"OTP Error: {e}")
+        return "error"
 
 def verify_otp(phone, code):
+    if not twilio_client or not VERIFY_SID:
+        st.error("Twilio not configured properly")
+        return False
     try:
-        check = twilio_client.verify.v2.services(VERIFY_SID).verification_checks.create(to=phone, code=code)
+        check = twilio_client.verify.v2.services(VERIFY_SID).verification_checks.create(
+            to=phone,
+            code=code
+        )
         return check.status == "approved"
-    except: return False
+    except Exception as e:
+        st.error(f"Verification Error: {e}")
+        return False
 
 # -----------------------------
 # 5. VOICE GUIDE NARRATOR
