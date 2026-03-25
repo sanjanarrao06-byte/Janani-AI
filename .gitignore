@@ -1,0 +1,13 @@
+# 🔐 Secrets
+key.env
+.env
+
+# 🧠 Python cache
+__pycache__/
+*.pyc
+
+# 📁 Database (sensitive data)
+database/*.json
+
+# 🎵 Generated files
+*.mp3
